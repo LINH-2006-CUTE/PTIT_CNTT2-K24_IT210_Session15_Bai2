@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sach don hang</title>
+    <style>
+        /* CSS tu che de bảng nhìn ngăn nắp */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .msg { color: blue; font-weight: bold; padding: 10px; border: 1px solid blue; margin-bottom: 10px; }
+        .btn-huy { color: white; background-color: red; padding: 5px 10px; text-decoration: none; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+<h2>HỆ THỐNG QUẢN LÝ ĐƠN HÀNG</h2>
+
+<div th:if="${message}" class="msg">
+    <p th:text="${message}"></p>
+</div>
+
+<table>
+    <thead>
+    <tr>
+        <th>Mã đơn</th>
+        <th>Khách hàng</th>
+        <th>Trạng thái</th>
+        <th>Tổng tiền</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="o : ${orders}">
+        <td th:text="${o.id}"></td>
+        <td th:text="${o.customerName}"></td>
+        <td th:text="${o.status}"></td>
+        <td th:text="${o.totalAmount}"></td>
+        <td>
+            <a th:if="${o.status == 'PROCESSING'}"
+               th:href="@{'/orders/cancel/' + ${o.id}}"
+               class="btn-huy"
+               onclick="return confirm('Xac nhan huy?')">Hủy đơn</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
